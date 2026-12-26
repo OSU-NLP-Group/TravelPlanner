@@ -161,28 +161,10 @@ def is_valid_cuisine(question, tested_data):
         for i in range(min(question['days'],len(tested_data))):
             unit = tested_data[i]
 
-            if unit['breakfast'] and unit['breakfast'] != '-':
-                name, city = get_valid_name_city(unit['breakfast'])
-                if city == question['org']:
+            for meal in ('breakfast', 'lunch', 'dinner'):
+                if not unit[meal] or unit[meal] == '-':
                     continue
-                res = restaurants.data[(restaurants.data['Name'].astype(str).str.contains(re.escape(name))) & (restaurants.data['City'] == city)]
-                if len(res) > 0:       
-                    for cuisine in question['local_constraint']['cuisine']:
-                        if cuisine in res.iloc[0]['Cuisines']:
-                            cuisine_set.add(cuisine)
-
-            if unit['lunch'] and unit['lunch'] != '-':
-                name, city = get_valid_name_city(unit['lunch'])
-                if city == question['org']:
-                    continue
-                res = restaurants.data[(restaurants.data['Name'].astype(str).str.contains(re.escape(name))) & (restaurants.data['City'] == city)]
-                if len(res) > 0:
-                    for cuisine in question['local_constraint']['cuisine']:
-                        if cuisine in res.iloc[0]['Cuisines']:
-                            cuisine_set.add(cuisine)
-
-            if unit['dinner'] and unit['dinner'] != '-':
-                name, city = get_valid_name_city(unit['dinner'])
+                name, city = get_valid_name_city(unit[meal])
                 if city == question['org']:
                     continue
                 res = restaurants.data[(restaurants.data['Name'].astype(str).str.contains(re.escape(name))) & (restaurants.data['City'] == city)]
